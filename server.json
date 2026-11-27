@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.predictiongod402/x402-token-intel",
+  "title": "PrectionGod Base Token Risk & Liquidity MCP",
+  "description": "Base ERC-20 token risk verdict, liquidity depth, and trending tokens via x402 Base USDC.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/predictiongod402/prectiongod-x402-token-intel",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://x402-token-intel.predictiongod.workers.dev/mcp"
+    }
+  ]
+}

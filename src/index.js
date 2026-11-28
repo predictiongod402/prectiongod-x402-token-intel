@@ -4,7 +4,7 @@ const NETWORK_V2 = "eip155:8453";
 const NETWORK_V1 = "base";
 const USDC_BASE_ADDRESS = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
 const WORKER_URL = "https://x402-token-intel.predictiongod.workers.dev";
-const GLAMA_CLAIM_TOKEN = "REPLACE_WITH_TOKEN_INTEL_GLAMA_CLAIM_TOKEN";
+const GLAMA_CLAIM_TOKEN = "glama_claim_Z5uOfXKg70N3F6cH1ERZwUxlPBrlEToc";
 const GLAMA_CLAIM_PATH = "/mcp/.well-known/glama.json";
 const SUPPORTED_MCP_VERSIONS = ["2025-03-26", "2024-11-05"];
 
@@ -442,6 +442,7 @@ async function handleMcpPost(request, ctx) {
     });
   }
   if (method === "notifications/initialized") return new Response(null, { status: 202 });
+  if (method === "ping") return jsonResponse({ jsonrpc: "2.0", id, result: {} });
   if (method === "tools/list") return jsonResponse({ jsonrpc: "2.0", id, result: { tools } });
   if (method === "resources/list") return jsonResponse({ jsonrpc: "2.0", id, result: { resources: [] } });
   if (method === "prompts/list") return jsonResponse({ jsonrpc: "2.0", id, result: { prompts: [] } });
@@ -541,7 +542,14 @@ export default {
     }
 
     if (request.method === "OPTIONS") {
-      return new Response(null, { status: 204 });
+      return new Response(null, {
+        status: 204,
+        headers: {
+          "Access-Control-Allow-Origin": "*",
+          "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+          "Access-Control-Allow-Headers": "Content-Type, X-PAYMENT, PAYMENT-SIGNATURE"
+        }
+      });
     }
 
     if (path === "/") {

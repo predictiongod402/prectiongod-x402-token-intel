@@ -1,15 +1,25 @@
-# PrectionGod Base Token Risk & Liquidity API (`prectiongod-x402-token-intel`)
+# PredictionGod Base Token Risk & Liquidity API (`prectiongod-x402-token-intel`)
 
-Autonomous agent API and MCP connector (`x402 v2`, Coinbase Bazaar validated) providing real-time Base ERC-20 token risk scores, liquidity depth, 24h volume, buy/sell pressure, and trending Base tokens settled in USDC on Base (`eip155:8453`).
+Pay-per-call REST API and MCP server for checking ERC-20 tokens on Base. Payments use x402 v2 and settle in USDC on Base (`eip155:8453`). No account or API key is needed.
 
-## Live Endpoints
-- **Free Overview & Sample JSON:** `GET https://x402-token-intel.predictiongod.workers.dev/`
-- **Token Risk & Liquidity Check ($0.01 USDC):** `GET https://x402-token-intel.predictiongod.workers.dev/v1/token/check?address=0x...`
-- **Trending Base Tokens ($0.02 USDC):** `GET https://x402-token-intel.predictiongod.workers.dev/v1/token/trending`
-- **x402 Discovery Manifest:** `GET https://x402-token-intel.predictiongod.workers.dev/.well-known/x402`
+Version **1.3.0**.
 
-## Payment Details (x402 v2)
-- **Scheme:** `exact`
-- **Network:** Base (`eip155:8453`)
-- **Asset:** USDC (`0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`)
-- **Recipient:** `0xe77F4Cd6497f188034256E0832490f180c1c4A34`
+## What it does
+**Token check** returns, for one token address:
+- **Verdict:** `LOW_RISK`, `MODERATE_RISK`, `HIGH_RISK`, `CRITICAL_AVOID` or `UNKNOWN`, with the flags behind it
+- **Security:** honeypot, buy and sell tax, source verification, mintable supply, holder count
+- **Holder concentration:** share held by the top 10 wallets (excluding contracts, locked and burn addresses) and by the creator
+- **Liquidity lock:** share of liquidity tokens locked or burned
+- **Owner controls:** balance changes, hidden owner, ownership reclaim, pausing, blacklist, tax changes, sell limits, proxy, creator's honeypot history
+- **Market:** total liquidity, 24h volume, pair count, main DEX, price
+
+**Trending tokens** returns up to 25 Base tokens (default 10) with the same checks, sorted by 24h volume. The list comes from DexScreener's top *boosted* tokens (boosts are paid promotion), topped up with established Base tokens if there are not enough.
+
+## Endpoints
+Base URL: `https://x402-token-intel.predictiongod.workers.dev`
+
+| Endpoint | Price | Description |
+|---|---|---|
+| `GET /v1/token/check?address=0x...` | $0.01 | Token check |
+| `GET /v1/token/trending?limit=10` | $0.02 | Trending Base tokens |
+| `POST
